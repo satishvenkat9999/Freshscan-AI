@@ -33,7 +33,7 @@ function statusClass(status) {
 
 export default function HistoryPage() {
   const { user, restoring } = useAuth()
-  const apiUrl = import.meta.env.VITE_API_URL || null
+  const apiUrl = import.meta.env.VITE_API_URL ?? ''
   const [scans, setScans] = useState([])
   const [query, setQuery] = useState('')
   const [status, setStatus] = useState('')
@@ -44,7 +44,7 @@ export default function HistoryPage() {
   const [detailLoading, setDetailLoading] = useState(false)
 
   const loadHistory = useCallback(async params => {
-    if (!apiUrl || !user) return
+    if (apiUrl === undefined || apiUrl === null || !user) return
     setLoading(true)
     setError(null)
     try {
@@ -80,7 +80,7 @@ export default function HistoryPage() {
   }
 
   async function openDetails(scan) {
-    if (!apiUrl) return
+    if (apiUrl === undefined || apiUrl === null) return
     if (selected?.id === scan.id) {
       setSelected(null)
       setDetails(null)
@@ -101,7 +101,7 @@ export default function HistoryPage() {
   }
 
   async function handleDelete(scan) {
-    if (!apiUrl) return
+    if (apiUrl === undefined || apiUrl === null) return
     setError(null)
     try {
       await axios.delete(`${apiUrl}/api/history/${scan.id}`, { headers: authHeaders() })

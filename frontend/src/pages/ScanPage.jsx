@@ -46,14 +46,7 @@ export default function ScanPage() {
     setCameraKey(key => key + 1)
   }
 
-  const getApiUrl = () => {
-    const apiUrl = import.meta.env.VITE_API_URL
-    if (!apiUrl) {
-      setError('Backend URL is not configured. Set VITE_API_URL in frontend/.env (see .env.example).')
-      return null
-    }
-    return apiUrl
-  }
+  const getApiUrl = () => import.meta.env.VITE_API_URL ?? ''
 
   const uploadVideo = async () => {
     if (!recordedVideo) return

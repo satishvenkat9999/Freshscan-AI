@@ -32,7 +32,7 @@ function AppLayout() {
 }
 
 export default function App() {
-  const apiUrl = import.meta.env.VITE_API_URL || null
+  const apiUrl = import.meta.env.VITE_API_URL ?? ''
 
   return (
     <AuthProvider apiUrl={apiUrl}>

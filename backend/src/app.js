@@ -148,7 +148,7 @@ function createApp(options = {}) {
         return false;
     }
 
-    app.use(cors({
+    app.use('/api', cors({
         origin(origin, callback) {
             if (isOriginAllowed(origin, allowedOrigins)) {
                 return callback(null, true);

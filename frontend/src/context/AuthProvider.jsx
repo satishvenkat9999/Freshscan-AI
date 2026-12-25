@@ -5,10 +5,10 @@ import { AuthContext } from './AuthContext'
 
 export default function AuthProvider({ apiUrl, children }) {
   const [user, setUser] = useState(null)
-  const [restoring, setRestoring] = useState(Boolean(getToken() && apiUrl))
+  const [restoring, setRestoring] = useState(Boolean(getToken() && apiUrl !== undefined && apiUrl !== null))
 
   useEffect(() => {
-    if (!getToken() || !apiUrl) {
+    if (!getToken() || apiUrl === undefined || apiUrl === null) {
       setRestoring(false)
       return undefined
     }

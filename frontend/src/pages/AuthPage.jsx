@@ -51,11 +51,7 @@ export default function AuthPage() {
       return
     }
 
-    const apiUrl = import.meta.env.VITE_API_URL
-    if (!apiUrl) {
-      setError('Backend URL is not configured. Set VITE_API_URL in frontend/.env.')
-      return
-    }
+    const apiUrl = import.meta.env.VITE_API_URL ?? ''
 
     setBusy(true)
     setError(null)
