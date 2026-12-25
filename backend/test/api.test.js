@@ -185,6 +185,21 @@ function videoForm(mimeType, buffer, fieldName = 'video') {
 }
 
 describe('video upload endpoint (M1)', () => {
+    let savedKey;
+
+    before(() => {
+        savedKey = process.env.GEMINI_API_KEY;
+        process.env.GEMINI_API_KEY = 'test-key-not-used';
+    });
+
+    after(() => {
+        if (savedKey !== undefined) {
+            process.env.GEMINI_API_KEY = savedKey;
+        } else {
+            delete process.env.GEMINI_API_KEY;
+        }
+    });
+
     test('rejects corrupt/fake video payload through extraction failure path', async () => {
         const server = await startServer(createApp());
         try {
