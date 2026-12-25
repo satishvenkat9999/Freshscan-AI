@@ -1,0 +1,28 @@
+﻿node_modules/
+.env
+.DS_Store
+_backup_pre_m0/
+
+# Local certificate config (environment-specific addresses)
+/ext.cnf
+
+# TLS material - private keys must never be committed
+certs/
+*.pem
+*.key
+*.csr
+*.crt
+*.cer
+*.der
+*.cnf
+*.p12
+*.pfx
+backend/data/
+*.db*
+*.sqlite*
+certs-old-*/
+
+# Local dev logs / temp outputs
+*.log
+frontend/_frontend_dev.*
+backend/_backend_dev.*
