@@ -4,6 +4,7 @@ ARG VITE_API_URL=http://localhost:3001
 ENV VITE_API_URL=$VITE_API_URL
 COPY frontend/package.json frontend/package-lock.json ./
 RUN npm ci
+COPY config/certPaths.cjs /app/config/certPaths.cjs
 COPY frontend/ ./
 RUN npm run build
 
